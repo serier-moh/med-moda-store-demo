@@ -1,211 +1,517 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MED MODA | Men's Fashion</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8f7f3;
-      color: #172536;
-    }
-
-    header {
-      background: #142536;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: 3px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-
-    .hero {
-      min-height: 480px;
-      background: linear-gradient(
-        90deg,
-        rgba(10,25,40,.85),
-        rgba(10,25,40,.15)
-      ), url("https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1400");
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: center;
-      padding: 7%;
-      color: white;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 28px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #c4a46b;
-      color: #142536;
-      padding: 14px 28px;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 3px;
-    }
-
-    .section {
-      padding: 65px 7%;
-      text-align: center;
-    }
-
-    .section h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 25px;
-      margin-top: 35px;
-    }
-
-    .product {
-      background: white;
-      padding-bottom: 20px;
-      border-radius: 5px;
-      overflow: hidden;
-    }
-
-    .product img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-    }
-
-    .product h3 {
-      margin: 16px 0 8px;
-    }
-
-    .product p {
-      color: #a78650;
-      font-weight: bold;
-    }
-
-    .notice {
-      background: #e9e4d9;
-      padding: 30px 7%;
-      text-align: center;
-      line-height: 2;
-    }
-
-    footer {
-      background: #142536;
-      color: white;
-      padding: 35px;
-      text-align: center;
-      line-height: 2;
-    }
-
-    @media(max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav a {
-        margin: 0 7px;
-      }
-
-      .hero {
-        min-height: 400px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MED MODA | LUXIRIES FABIRIC</title>
+<meta name="description" content="MED MODA - أزياء رجالية راقية، أناقة كلاسيكية بلمسة إيطالية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:#202020;
+  --black:#151515;
+  --gold:#c5a15b;
+  --ivory:#f5f1e8;
+  --cream:#ebe5d9;
+  --muted:#777;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'Cairo',sans-serif;
+  background:#fff;
+  color:var(--dark);
+}
+a {text-decoration:none;color:inherit}
+button {font-family:inherit;cursor:pointer}
+.topbar {
+  background:var(--black);
+  color:#d6c39b;
+  text-align:center;
+  padding:8px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+header {
+  background:#242424;
+  color:white;
+  border-bottom:1px solid #4c4538;
+}
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:19px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo {
+  border:1px solid #777;
+  padding:8px 19px;
+  text-align:center;
+  min-width:180px;
+}
+.logo-main {
+  display:block;
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:bold;
+  letter-spacing:2px;
+  line-height:1.2;
+}
+.logo-sub {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+}
+nav {
+  display:flex;
+  gap:24px;
+  font-size:13px;
+  color:#eee;
+}
+nav a:hover {color:var(--gold)}
+.lang {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:7px 13px;
+  font-size:12px;
+}
+.hero {
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.24)),
+  url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1800&q=85') center 35%/cover;
+  color:white;
+}
+.hero-content {
+  max-width:1200px;
+  width:100%;
+  margin:auto;
+  padding:65px 30px;
+}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,66px);
+  line-height:1.2;
+  max-width:650px;
+  margin-bottom:22px;
+}
+.hero p {
+  color:#e4e0d8;
+  max-width:460px;
+  line-height:2;
+  font-size:15px;
+}
+.gold-btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  padding:13px 28px;
+  margin-top:28px;
+  font-weight:bold;
+  font-size:13px;
+  border:1px solid var(--gold);
+}
+.gold-btn:hover {
+  background:transparent;
+  color:var(--gold);
+}
+.section {
+  max-width:1200px;
+  margin:auto;
+  padding:75px 22px;
+}
+.section-heading {
+  text-align:center;
+  margin-bottom:38px;
+}
+.section-heading span {
+  color:#a98748;
+  font-size:11px;
+  letter-spacing:3px;
+}
+.section-heading h2 {
+  font-family:'Playfair Display','Cairo',serif;
+  font-size:32px;
+  margin:8px 0;
+}
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+.category {
+  position:relative;
+  height:280px;
+  overflow:hidden;
+  background:#ddd;
+}
+.category img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+.category:hover img {transform:scale(1.07)}
+.category-info {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:35px 15px 18px;
+  color:white;
+  background:linear-gradient(transparent,rgba(0,0,0,.83));
+}
+.category-info h3 {font-size:19px}
+.category-info p {font-size:11px;color:#e6d7b5}
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.product {background:#f7f5f1}
+.product img {
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  display:block;
+}
+.product-info {padding:17px;text-align:center}
+.product-info h3 {font-size:16px;margin-bottom:5px}
+.product-info p {color:#777;font-size:12px}
+.product-info span {
+  display:block;
+  color:#a17c3c;
+  font-size:12px;
+  margin-top:10px;
+}
+.product-btn {
+  margin-top:13px;
+  border:1px solid #b99a62;
+  color:#826535;
+  background:transparent;
+  padding:8px 18px;
+  font-size:12px;
+}
+.product-btn:hover {background:#b99a62;color:white}
+.story {
+  background:var(--dark);
+  color:white;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+}
+.story img {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+}
+.story-text {padding:45px}
+.story-text .eyebrow {margin-bottom:13px}
+.story-text h2 {
+  font-family:'Playfair Display','Cairo',serif;
+  font-size:32px;
+  margin-bottom:18px;
+}
+.story-text p {
+  color:#ccc;
+  line-height:2.2;
+  font-size:14px;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  text-align:center;
+  gap:20px;
+  padding:45px 20px;
+  background:var(--ivory);
+}
+.feature strong {
+  display:block;
+  color:#9a7840;
+  font-size:15px;
+  margin-bottom:8px;
+}
+.feature p {font-size:12px;color:#666}
+footer {
+  background:#171717;
+  color:white;
+  padding:45px 20px 20px;
+  text-align:center;
+}
+footer .logo {display:inline-block;margin-bottom:20px}
+footer p {color:#aaa;font-size:12px;line-height:2}
+.footer-links {
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:20px 0;
+  font-size:12px;
+  color:#d2bd91;
+}
+.copyright {
+  border-top:1px solid #444;
+  padding-top:18px;
+  margin-top:20px;
+  font-size:11px;
+  color:#888;
+}
+@media(max-width:800px) {
+  nav {display:none}
+  .categories {grid-template-columns:repeat(2,1fr)}
+  .category {height:230px}
+  .products {grid-template-columns:repeat(2,1fr);gap:12px}
+  .product img {height:240px}
+  .story {grid-template-columns:1fr}
+  .story img {height:280px}
+  .story-text {padding:30px 22px}
+  .features {grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:420px) {
+  .nav {padding:13px 12px}
+  .logo {min-width:155px;padding:7px}
+  .logo-main {font-size:23px}
+  .hero {min-height:440px}
+  .hero-content {padding:45px 20px}
+  .categories {gap:10px}
+  .category {height:190px}
+  .product img {height:200px}
+  .product-info {padding:12px 7px}
+}
+</style>
 </head>
-
 <body>
 
+<div class="topbar">
+  ELEGANCE • STYLE • ITALIAN CRAFTSMANSHIP
+</div>
+
 <header>
-  <div class="logo">MED MODA</div>
-  <nav>
-    <a href="#">Accueil</a>
-    <a href="#products">Collection</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="nav">
+    <div class="logo">
+      <span class="logo-main">MED MODA</span>
+      <span class="logo-sub">LUXIRIES FABIRIC</span>
+    </div>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#products">منتجاتنا</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <button class="lang" onclick="toggleLanguage()">FR / AR</button>
+  </div>
 </header>
 
-<section class="hero">
-  <div>
-    <h1>Style & Élégance</h1>
-    <p>Découvrez la nouvelle collection masculine.</p>
-    <a href="#products" class="btn">Découvrir</a>
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">MED MODA COLLECTION</div>
+    <h1>الأناقة ليست اختياراً...<br>بل أسلوب حياة</h1>
+    <p>
+      اكتشف عالم الأزياء الرجالية الراقية.
+      تصاميم كلاسيكية وعصرية تجمع بين الأناقة
+      والجودة والذوق الإيطالي.
+    </p>
+    <a class="gold-btn" href="#categories">اكتشف مجموعتنا</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <span>OUR COLLECTIONS</span>
+    <h2>اكتشف مجموعاتنا</h2>
+    <p>أناقة لكل مناسبة ولكل أسلوب</p>
+  </div>
+
+  <div class="categories">
+    <a class="category" href="#products">
+      <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=700&q=80" alt="بدلات رجالية">
+      <div class="category-info"><h3>البدلات الرسمية</h3><p>Formal Suits</p></div>
+    </a>
+    <a class="category" href="#products">
+      <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80" alt="قمصان رجالية">
+      <div class="category-info"><h3>القمصان</h3><p>Shirts</p></div>
+    </a>
+    <a class="category" href="#products">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="أحذية">
+      <div class="category-info"><h3>الأحذية</h3><p>Shoes</p></div>
+    </a>
+    <a class="category" href="#products">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80" alt="ملابس عصرية">
+      <div class="category-info"><h3>الكاجوال</h3><p>Casual Style</p></div>
+    </a>
   </div>
 </section>
 
 <section class="section" id="products">
-  <h2>Notre Collection</h2>
-  <p>Le style qui vous distingue.</p>
+  <div class="section-heading">
+    <span>SELECTED FOR YOU</span>
+    <h2>مختارات من مجموعتنا</h2>
+    <p>تصاميم تجريبية للتعريف بأسلوب العلامة</p>
+  </div>
 
   <div class="products">
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600">
-      <h3>Veste Élégante</h3>
-      <p>Prix à définir</p>
-    </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600">
-      <h3>Style Casual</h3>
-      <p>Prix à définir</p>
-    </div>
-
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600">
-      <h3>Chaussures Homme</h3>
-      <p>Prix à définir</p>
-    </div>
-
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80" alt="بدلة كلاسيكية">
+      <div class="product-info">
+        <h3>البدلة الكلاسيكية</h3>
+        <p>Classic Collection</p>
+        <span>السعر عند الطلب</span>
+        <button class="product-btn" onclick="alert('هذه صفحة عرض تجريبية. تفاصيل الطلب ستضاف لاحقاً.')">اكتشف المنتج</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80" alt="بدلة أنيقة">
+      <div class="product-info">
+        <h3>بدلة المناسبات</h3>
+        <p>Occasion Collection</p>
+        <span>السعر عند الطلب</span>
+        <button class="product-btn" onclick="alert('هذه صفحة عرض تجريبية. تفاصيل الطلب ستضاف لاحقاً.')">اكتشف المنتج</button>
+      </div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="قميص رجالي">
+      <div class="product-info">
+        <h3>القميص الأنيق</h3>
+        <p>Elegant Shirts</p>
+        <span>السعر عند الطلب</span>
+        <button class="product-btn" onclick="alert('هذه صفحة عرض تجريبية. تفاصيل الطلب ستضاف لاحقاً.')">اكتشف المنتج</button>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="notice">
-  <h2>MED MODA</h2>
-  Livraison disponible dans toutes les wilayas.
-  <br>
-  Commandez facilement et payez à la réception.
+<section class="story" id="about">
+  <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85" alt="الأناقة الرجالية">
+  <div class="story-text">
+    <div class="eyebrow">THE MED MODA STORY</div>
+    <h2>أناقة جزائرية<br>بروح إيطالية</h2>
+    <p>
+      MED MODA علامة جزائرية متخصصة في الأزياء
+      الرجالية الكلاسيكية والكلاسيك سبورت.
+      نحتفي بالأناقة والتفاصيل الراقية، ونقدم
+      تصاميم تجمع بين الطابع العصري والكلاسيكي.
+    </p>
+  </div>
 </section>
 
+<section class="features">
+  <div class="feature">
+    <strong>تصاميم راقية</strong>
+    <p>أناقة تناسب مختلف المناسبات</p>
+  </div>
+  <div class="feature">
+    <strong>لمسة إيطالية</strong>
+    <p>هوية تجمع بين الذوق والجودة</p>
+  </div>
+  <div class="feature">
+    <strong>اهتمام بالتفاصيل</strong>
+    <p>اختيارات أنيقة للرجل العصري</p>
+  </div>
+</section>
+</main>
+
 <footer id="contact">
-  <h2>MED MODA</h2>
-  Classic & Smart Casual
-  <p>Annaba - Alger - Oran</p>
-  <p>Demo Store - Projet de présentation</p>
-  <p>© 2026 MED MODA</p>
+  <div class="logo">
+    <span class="logo-main">MED MODA</span>
+    <span class="logo-sub">LUXIRIES FABIRIC</span>
+  </div>
+  <p>الأناقة تبدأ من التفاصيل</p>
+  <div class="footer-links">
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">المجموعات</a>
+    <a href="#about">من نحن</a>
+    <a href="#contact">اتصل بنا</a>
+  </div>
+  <p>3 شارع 17 أكتوبر، وسط مدينة عنابة، الجزائر</p>
+  <div class="copyright">
+    نموذج تجريبي غير رسمي لعلامة MED MODA
+  </div>
 </footer>
 
+<script>
+let isFrench = false;
+
+function toggleLanguage() {
+  isFrench = !isFrench;
+  document.documentElement.lang = isFrench ? "fr" : "ar";
+  document.documentElement.dir = isFrench ? "ltr" : "rtl";
+
+  document.querySelector(".hero h1").innerHTML = isFrench
+    ? "L'élégance n'est pas un choix...<br>c'est un art de vivre"
+    : "الأناقة ليست اختياراً...<br>بل أسلوب حياة";
+
+  document.querySelector(".hero p").textContent = isFrench
+    ? "Découvrez l'univers du prêt-à-porter masculin élégant. Des créations classiques et modernes."
+    : "اكتشف عالم الأزياء الرجالية الراقية. تصاميم كلاسيكية وعصرية تجمع بين الأناقة والجودة والذوق الإيطالي.";
+
+  document.querySelector(".hero .gold-btn").textContent = isFrench
+    ? "Découvrir nos collections"
+    : "اكتشف مجموعتنا";
+
+  document.querySelectorAll("nav a").forEach((link, i) => {
+    link.textContent = isFrench
+      ? ["Accueil", "Collections", "Produits", "À propos", "Contact"][i]
+      : ["الرئيسية", "الأقسام", "منتجاتنا", "من نحن", "اتصل بنا"][i];
+  });
+
+  document.querySelectorAll(".section-heading h2")[0].textContent =
+    isFrench ? "Découvrez nos collections" : "اكتشف مجموعاتنا";
+
+  document.querySelectorAll(".section-heading h2")[1].textContent =
+    isFrench ? "Notre sélection" : "مختارات من مجموعتنا";
+
+  document.querySelectorAll(".section-heading p")[0].textContent =
+    isFrench ? "L'élégance pour chaque occasion" : "أناقة لكل مناسبة ولكل أسلوب";
+
+  document.querySelectorAll(".section-heading p")[1].textContent =
+    isFrench ? "Présentation de notre univers" : "تصاميم تجريبية للتعريف بأسلوب العلامة";
+
+  document.querySelector(".story-text h2").innerHTML = isFrench
+    ? "Élégance algérienne<br>Esprit italien"
+    : "أناقة جزائرية<br>بروح إيطالية";
+
+  document.querySelector(".story-text p").textContent = isFrench
+    ? "MED MODA est une marque algérienne spécialisée dans le prêt-à-porter masculin classique et casual chic."
+    : "MED MODA علامة جزائرية متخصصة في الأزياء الرجالية الكلاسيكية والكلاسيك سبورت. نحتفي بالأناقة والتفاصيل الراقية.";
+
+  document.querySelector(".story-text .eyebrow").textContent =
+    isFrench ? "L'HISTOIRE MED MODA" : "THE MED MODA STORY";
+
+  document.querySelectorAll(".feature strong").forEach((el, i) => {
+    el.textContent = isFrench
+      ? ["Design raffiné", "Esprit italien", "Le sens du détail"][i]
+      : ["تصاميم راقية", "لمسة إيطالية", "اهتمام بالتفاصيل"][i];
+  });
+
+  document.querySelectorAll(".feature p").forEach((el, i) => {
+    el.textContent = isFrench
+      ? ["L'élégance pour toutes les occasions", "Style et qualité", "Des choix pour l'homme moderne"][i]
+      : ["أناقة تناسب مختلف المناسبات", "هوية تجمع بين الذوق والجودة", "اختيارات أنيقة للرجل العصري"][i];
+  });
+
+  document.querySelector("footer > p").textContent =
+    isFrench ? "L'élégance commence par les détails" : "الأناقة تبدأ من التفاصيل";
+}
+</script>
 </body>
 </html>
