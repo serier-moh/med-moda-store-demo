@@ -1,517 +1,518 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MED MODA | LUXIRIES FABIRIC</title>
-<meta name="description" content="MED MODA - أزياء رجالية راقية، أناقة كلاسيكية بلمسة إيطالية.">
+<title>Med Moda</title>
+<meta name="claude:search" content="Online store for Med Moda, an Algerian menswear brand from Annaba with clothes made in Italy. Browse suits, wedding tuxedos, kids suits, shirts, shoes and accessories, pick a size from XS to XXXL, build a cart and send the order by WhatsApp with cash on delivery. Dark black and gold look, Arabic and French.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --dark:#202020;
-  --black:#151515;
-  --gold:#c5a15b;
-  --ivory:#f5f1e8;
-  --cream:#ebe5d9;
-  --muted:#777;
+/* Plan: one dark luxury world, black and gold, ivory text. Layout: sticky header, filter chips, product grid, cart drawer. */
+:root{
+  --ink:#141312; --panel:#1d1b18; --card:#24211d; --line:#3a352b;
+  --gold:#c5a15b; --gold-2:#e3c98f; --ivory:#f5f1e8; --muted:#a39b8b; --bad:#e2765f; --ok:#6fb98a;
+  --display:'Playfair Display','Cairo',serif; --body:'Cairo',system-ui,sans-serif;
+  color-scheme:dark;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  font-family:'Cairo',sans-serif;
-  background:#fff;
-  color:var(--dark);
-}
-a {text-decoration:none;color:inherit}
-button {font-family:inherit;cursor:pointer}
-.topbar {
-  background:var(--black);
-  color:#d6c39b;
-  text-align:center;
-  padding:8px;
-  font-size:12px;
-  letter-spacing:1px;
-}
-header {
-  background:#242424;
-  color:white;
-  border-bottom:1px solid #4c4538;
-}
-.nav {
-  max-width:1200px;
-  margin:auto;
-  padding:19px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-.logo {
-  border:1px solid #777;
-  padding:8px 19px;
-  text-align:center;
-  min-width:180px;
-}
-.logo-main {
-  display:block;
-  color:var(--gold);
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  font-weight:bold;
-  letter-spacing:2px;
-  line-height:1.2;
-}
-.logo-sub {
-  color:var(--gold);
-  font-family:Arial,sans-serif;
-  font-size:9px;
-  letter-spacing:2px;
-}
-nav {
-  display:flex;
-  gap:24px;
-  font-size:13px;
-  color:#eee;
-}
-nav a:hover {color:var(--gold)}
-.lang {
-  background:transparent;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  padding:7px 13px;
-  font-size:12px;
-}
-.hero {
-  min-height:520px;
-  display:flex;
-  align-items:center;
-  background:
-  linear-gradient(90deg,rgba(0,0,0,.77),rgba(0,0,0,.24)),
-  url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1800&q=85') center 35%/cover;
-  color:white;
-}
-.hero-content {
-  max-width:1200px;
-  width:100%;
-  margin:auto;
-  padding:65px 30px;
-}
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:4px;
-  font-size:12px;
-  margin-bottom:20px;
-}
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(38px,6vw,66px);
-  line-height:1.2;
-  max-width:650px;
-  margin-bottom:22px;
-}
-.hero p {
-  color:#e4e0d8;
-  max-width:460px;
-  line-height:2;
-  font-size:15px;
-}
-.gold-btn {
-  display:inline-block;
-  background:var(--gold);
-  color:#171717;
-  padding:13px 28px;
-  margin-top:28px;
-  font-weight:bold;
-  font-size:13px;
-  border:1px solid var(--gold);
-}
-.gold-btn:hover {
-  background:transparent;
-  color:var(--gold);
-}
-.section {
-  max-width:1200px;
-  margin:auto;
-  padding:75px 22px;
-}
-.section-heading {
-  text-align:center;
-  margin-bottom:38px;
-}
-.section-heading span {
-  color:#a98748;
-  font-size:11px;
-  letter-spacing:3px;
-}
-.section-heading h2 {
-  font-family:'Playfair Display','Cairo',serif;
-  font-size:32px;
-  margin:8px 0;
-}
-.section-heading p {
-  color:var(--muted);
-  font-size:13px;
-}
-.categories {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:17px;
-}
-.category {
-  position:relative;
-  height:280px;
-  overflow:hidden;
-  background:#ddd;
-}
-.category img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.5s;
-}
-.category:hover img {transform:scale(1.07)}
-.category-info {
-  position:absolute;
-  bottom:0;
-  width:100%;
-  padding:35px 15px 18px;
-  color:white;
-  background:linear-gradient(transparent,rgba(0,0,0,.83));
-}
-.category-info h3 {font-size:19px}
-.category-info p {font-size:11px;color:#e6d7b5}
-.products {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.product {background:#f7f5f1}
-.product img {
-  width:100%;
-  height:350px;
-  object-fit:cover;
-  display:block;
-}
-.product-info {padding:17px;text-align:center}
-.product-info h3 {font-size:16px;margin-bottom:5px}
-.product-info p {color:#777;font-size:12px}
-.product-info span {
-  display:block;
-  color:#a17c3c;
-  font-size:12px;
-  margin-top:10px;
-}
-.product-btn {
-  margin-top:13px;
-  border:1px solid #b99a62;
-  color:#826535;
-  background:transparent;
-  padding:8px 18px;
-  font-size:12px;
-}
-.product-btn:hover {background:#b99a62;color:white}
-.story {
-  background:var(--dark);
-  color:white;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-}
-.story img {
-  width:100%;
-  height:390px;
-  object-fit:cover;
-}
-.story-text {padding:45px}
-.story-text .eyebrow {margin-bottom:13px}
-.story-text h2 {
-  font-family:'Playfair Display','Cairo',serif;
-  font-size:32px;
-  margin-bottom:18px;
-}
-.story-text p {
-  color:#ccc;
-  line-height:2.2;
-  font-size:14px;
-}
-.features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  text-align:center;
-  gap:20px;
-  padding:45px 20px;
-  background:var(--ivory);
-}
-.feature strong {
-  display:block;
-  color:#9a7840;
-  font-size:15px;
-  margin-bottom:8px;
-}
-.feature p {font-size:12px;color:#666}
-footer {
-  background:#171717;
-  color:white;
-  padding:45px 20px 20px;
-  text-align:center;
-}
-footer .logo {display:inline-block;margin-bottom:20px}
-footer p {color:#aaa;font-size:12px;line-height:2}
-.footer-links {
-  display:flex;
-  justify-content:center;
-  gap:22px;
-  flex-wrap:wrap;
-  margin:20px 0;
-  font-size:12px;
-  color:#d2bd91;
-}
-.copyright {
-  border-top:1px solid #444;
-  padding-top:18px;
-  margin-top:20px;
-  font-size:11px;
-  color:#888;
-}
-@media(max-width:800px) {
-  nav {display:none}
-  .categories {grid-template-columns:repeat(2,1fr)}
-  .category {height:230px}
-  .products {grid-template-columns:repeat(2,1fr);gap:12px}
-  .product img {height:240px}
-  .story {grid-template-columns:1fr}
-  .story img {height:280px}
-  .story-text {padding:30px 22px}
-  .features {grid-template-columns:1fr;gap:28px}
-}
-@media(max-width:420px) {
-  .nav {padding:13px 12px}
-  .logo {min-width:155px;padding:7px}
-  .logo-main {font-size:23px}
-  .hero {min-height:440px}
-  .hero-content {padding:45px 20px}
-  .categories {gap:10px}
-  .category {height:190px}
-  .product img {height:200px}
-  .product-info {padding:12px 7px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:var(--body);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  ELEGANCE • STYLE • ITALIAN CRAFTSMANSHIP
-</div>
-
+<style>
+.topbar{background:#0d0c0b;color:var(--gold-2);text-align:center;font-size:12px;padding:7px 16px;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:30;background:rgba(20,19,18,.96);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{border:1px solid var(--gold);padding:5px 16px;text-align:center;line-height:1.1}
+.logo b{display:block;font-family:var(--display);color:var(--gold);font-size:22px;letter-spacing:.14em}
+.logo small{font-size:9px;letter-spacing:.22em;color:var(--gold-2)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:7px 14px;font-size:13px;font-weight:700;border-radius:2px}
+.pill:hover{background:var(--gold);color:var(--ink)}
+.cartbtn{position:relative}
+.cartbtn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-inline-start:6px;border-radius:10px;background:var(--gold);color:var(--ink);font-size:12px;padding:0 5px}
+.links{max-width:1180px;margin:auto;padding:0 16px 10px;display:flex;gap:20px;font-size:13px;color:var(--muted);overflow-x:auto;white-space:nowrap}
+.links a:hover{color:var(--gold)}
+</style>
+<div class="topbar" data-i18n="top"></div>
 <header>
-  <div class="nav">
-    <div class="logo">
-      <span class="logo-main">MED MODA</span>
-      <span class="logo-sub">LUXIRIES FABIRIC</span>
+  <div class="bar">
+    <a class="logo" href="#top"><b>MED MODA</b><small data-i18n="logoSub"></small></a>
+    <div class="tools">
+      <button class="pill" id="langBtn" type="button">FR</button>
+      <button class="pill cartbtn" id="cartBtn" type="button"><span data-i18n="cart"></span><span class="n" id="cartCount">0</span></button>
     </div>
-    <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#categories">الأقسام</a>
-      <a href="#products">منتجاتنا</a>
-      <a href="#about">من نحن</a>
-      <a href="#contact">اتصل بنا</a>
-    </nav>
-    <button class="lang" onclick="toggleLanguage()">FR / AR</button>
   </div>
+  <nav class="links">
+    <a href="#shop" data-i18n="navShop"></a>
+    <a href="#about" data-i18n="navAbout"></a>
+    <a href="#delivery" data-i18n="navDelivery"></a>
+    <a href="#contact" data-i18n="navContact"></a>
+  </nav>
 </header>
 
+<style>
+.hero{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 20% 0%,#2c2519 0,var(--ink) 60%)}
+.hero-in{max-width:1180px;margin:auto;padding:52px 16px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.3em;margin-bottom:14px}
+.hero h1{font-family:var(--display);font-size:clamp(32px,6vw,58px);line-height:1.25;text-wrap:balance;margin-bottom:16px}
+.hero p{color:#d8d2c4;max-width:46ch;margin-bottom:22px}
+.gold{display:inline-block;background:var(--gold);color:var(--ink);border:1px solid var(--gold);padding:12px 28px;font-weight:800;font-size:14px;border-radius:2px}
+.gold:hover{background:transparent;color:var(--gold)}
+.hero-art{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero-art div{background:var(--card);border:1px solid var(--line);padding:6px}
+.hero-art div:nth-child(2){transform:translateY(16px)}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:34px 16px 40px}.hero-art{max-width:360px}}
+</style>
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow" data-i18n="heroEyebrow"></div>
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroText"></p>
+      <a class="gold" href="#shop" data-i18n="heroBtn"></a>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+.wrap{max-width:1180px;margin:auto;padding:56px 16px 24px}
+.head{text-align:center;margin-bottom:26px}
+.head span{color:var(--gold);font-size:11px;letter-spacing:.3em}
+.head h2{font-family:var(--display);font-size:clamp(24px,4vw,34px);margin:6px 0}
+.head p{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;justify-content:flex-start}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ivory);padding:7px 16px;border-radius:30px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.card .art{padding:14px 14px 4px;background:linear-gradient(180deg,#2c2822,var(--card));cursor:pointer}
+.card .art svg{display:block;width:100%;height:auto;max-height:240px}
+.card .info{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:15px;font-weight:700;line-height:1.4}
+.card .cat{font-size:11px;color:var(--gold-2);letter-spacing:.06em}
+.price{font-size:13px;color:var(--muted)}
+.price.set{color:var(--gold-2);font-weight:700;font-size:15px}
+.card .pill{margin-top:auto;width:100%}
+.note{margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card h3{font-size:14px}}
+</style>
 <main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">MED MODA COLLECTION</div>
-    <h1>الأناقة ليست اختياراً...<br>بل أسلوب حياة</h1>
-    <p>
-      اكتشف عالم الأزياء الرجالية الراقية.
-      تصاميم كلاسيكية وعصرية تجمع بين الأناقة
-      والجودة والذوق الإيطالي.
-    </p>
-    <a class="gold-btn" href="#categories">اكتشف مجموعتنا</a>
+<section class="wrap" id="shop">
+  <div class="head"><span data-i18n="shopEyebrow"></span><h2 data-i18n="shopTitle"></h2><p data-i18n="shopSub"></p></div>
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i18n="illusNote"></p>
+</section>
+
+<style>
+.about{background:var(--panel);border-block:1px solid var(--line);margin-top:40px}
+.about-in{max-width:1180px;margin:auto;padding:52px 16px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.about h2{font-family:var(--display);font-size:32px;line-height:1.3;margin:6px 0 14px}
+.about p{color:#cfc8b8;line-height:2}
+.facts{display:grid;gap:12px}
+.fact{border:1px solid var(--line);padding:14px 16px;background:var(--ink)}
+.fact b{display:block;color:var(--gold);font-size:15px}
+.fact span{color:var(--muted);font-size:13px}
+@media(max-width:760px){.about-in{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about">
+  <div class="about-in">
+    <div>
+      <div class="eyebrow" data-i18n="aboutEyebrow"></div>
+      <h2 data-i18n="aboutTitle"></h2>
+      <p data-i18n="aboutText"></p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b data-i18n="f1t"></b><span data-i18n="f1d"></span></div>
+      <div class="fact"><b data-i18n="f2t"></b><span data-i18n="f2d"></span></div>
+      <div class="fact"><b data-i18n="f3t"></b><span data-i18n="f3d"></span></div>
+    </div>
   </div>
 </section>
 
-<section class="section" id="categories">
-  <div class="section-heading">
-    <span>OUR COLLECTIONS</span>
-    <h2>اكتشف مجموعاتنا</h2>
-    <p>أناقة لكل مناسبة ولكل أسلوب</p>
-  </div>
-
-  <div class="categories">
-    <a class="category" href="#products">
-      <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=700&q=80" alt="بدلات رجالية">
-      <div class="category-info"><h3>البدلات الرسمية</h3><p>Formal Suits</p></div>
-    </a>
-    <a class="category" href="#products">
-      <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80" alt="قمصان رجالية">
-      <div class="category-info"><h3>القمصان</h3><p>Shirts</p></div>
-    </a>
-    <a class="category" href="#products">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="أحذية">
-      <div class="category-info"><h3>الأحذية</h3><p>Shoes</p></div>
-    </a>
-    <a class="category" href="#products">
-      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80" alt="ملابس عصرية">
-      <div class="category-info"><h3>الكاجوال</h3><p>Casual Style</p></div>
-    </a>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="section-heading">
-    <span>SELECTED FOR YOU</span>
-    <h2>مختارات من مجموعتنا</h2>
-    <p>تصاميم تجريبية للتعريف بأسلوب العلامة</p>
-  </div>
-
-  <div class="products">
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80" alt="بدلة كلاسيكية">
-      <div class="product-info">
-        <h3>البدلة الكلاسيكية</h3>
-        <p>Classic Collection</p>
-        <span>السعر عند الطلب</span>
-        <button class="product-btn" onclick="alert('هذه صفحة عرض تجريبية. تفاصيل الطلب ستضاف لاحقاً.')">اكتشف المنتج</button>
-      </div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80" alt="بدلة أنيقة">
-      <div class="product-info">
-        <h3>بدلة المناسبات</h3>
-        <p>Occasion Collection</p>
-        <span>السعر عند الطلب</span>
-        <button class="product-btn" onclick="alert('هذه صفحة عرض تجريبية. تفاصيل الطلب ستضاف لاحقاً.')">اكتشف المنتج</button>
-      </div>
-    </article>
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="قميص رجالي">
-      <div class="product-info">
-        <h3>القميص الأنيق</h3>
-        <p>Elegant Shirts</p>
-        <span>السعر عند الطلب</span>
-        <button class="product-btn" onclick="alert('هذه صفحة عرض تجريبية. تفاصيل الطلب ستضاف لاحقاً.')">اكتشف المنتج</button>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="story" id="about">
-  <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85" alt="الأناقة الرجالية">
-  <div class="story-text">
-    <div class="eyebrow">THE MED MODA STORY</div>
-    <h2>أناقة جزائرية<br>بروح إيطالية</h2>
-    <p>
-      MED MODA علامة جزائرية متخصصة في الأزياء
-      الرجالية الكلاسيكية والكلاسيك سبورت.
-      نحتفي بالأناقة والتفاصيل الراقية، ونقدم
-      تصاميم تجمع بين الطابع العصري والكلاسيكي.
-    </p>
-  </div>
-</section>
-
-<section class="features">
-  <div class="feature">
-    <strong>تصاميم راقية</strong>
-    <p>أناقة تناسب مختلف المناسبات</p>
-  </div>
-  <div class="feature">
-    <strong>لمسة إيطالية</strong>
-    <p>هوية تجمع بين الذوق والجودة</p>
-  </div>
-  <div class="feature">
-    <strong>اهتمام بالتفاصيل</strong>
-    <p>اختيارات أنيقة للرجل العصري</p>
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{border:1px solid var(--line);padding:18px 16px;background:var(--panel)}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;margin-bottom:10px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--muted);font-size:13px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="delivery">
+  <div class="head"><span data-i18n="delEyebrow"></span><h2 data-i18n="delTitle"></h2><p data-i18n="delSub"></p></div>
+  <div class="steps">
+    <div class="step"><b data-i18n="s1t"></b><span data-i18n="s1d"></span></div>
+    <div class="step"><b data-i18n="s2t"></b><span data-i18n="s2d"></span></div>
+    <div class="step"><b data-i18n="s3t"></b><span data-i18n="s3d"></span></div>
+    <div class="step"><b data-i18n="s4t"></b><span data-i18n="s4d"></span></div>
   </div>
 </section>
 </main>
 
+<style>
+footer{background:#0d0c0b;border-top:1px solid var(--line);margin-top:48px}
+.foot{max-width:1180px;margin:auto;padding:40px 16px 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.foot h3{font-family:var(--display);color:var(--gold);margin-bottom:10px}
+.foot p,.foot li{color:#bdb5a5;font-size:14px;list-style:none;margin-bottom:4px}
+.foot .wa{display:inline-block;margin-top:12px}
+.copy{text-align:center;color:#777;font-size:12px;padding:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){.foot{grid-template-columns:1fr}}
+</style>
 <footer id="contact">
-  <div class="logo">
-    <span class="logo-main">MED MODA</span>
-    <span class="logo-sub">LUXIRIES FABIRIC</span>
+  <div class="foot">
+    <div><h3>MED MODA</h3><p data-i18n="footText"></p></div>
+    <div>
+      <h3 data-i18n="navContact"></h3>
+      <ul>
+        <li data-i18n="addr"></li>
+        <li><span data-i18n="waLabel"></span> <bdi dir="ltr">+213 794 19 01 58</bdi></li>
+        <li data-i18n="fbLine"></li>
+      </ul>
+      <a class="gold wa" id="waDirect" href="https://wa.me/213794190158" target="_blank" rel="noopener" data-i18n="waBtn"></a>
+    </div>
   </div>
-  <p>الأناقة تبدأ من التفاصيل</p>
-  <div class="footer-links">
-    <a href="#home">الرئيسية</a>
-    <a href="#categories">المجموعات</a>
-    <a href="#about">من نحن</a>
-    <a href="#contact">اتصل بنا</a>
-  </div>
-  <p>3 شارع 17 أكتوبر، وسط مدينة عنابة، الجزائر</p>
-  <div class="copyright">
-    نموذج تجريبي غير رسمي لعلامة MED MODA
-  </div>
+  <div class="copy">© Med Moda</div>
 </footer>
 
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;display:none}
+.scrim.on{display:block}
+.modal{position:fixed;z-index:50;inset:auto 0 0 0;max-height:92%;overflow:auto;background:var(--panel);border-top:1px solid var(--gold);display:none}
+.modal.on{display:block}
+@media(min-width:760px){.modal{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(780px,94vw);border:1px solid var(--gold)}}
+.m-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.m-art{background:linear-gradient(180deg,#2c2822,var(--card));border:1px solid var(--line);padding:12px;align-self:start}
+.m-art svg{width:100%;height:auto;display:block;max-height:340px}
+.m-in h3{font-family:var(--display);font-size:22px;line-height:1.35;margin-bottom:4px}
+.lab{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sz{min-width:48px;border:1px solid var(--line);background:transparent;padding:8px 10px;font-weight:700;border-radius:2px}
+.sz[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:38px;height:38px;border:0;background:transparent;font-size:18px}
+.qty span{min-width:34px;text-align:center;font-weight:700}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin-top:8px}
+.x{position:absolute;inset-block-start:8px;inset-inline-end:8px;width:36px;height:36px;border:1px solid var(--line);background:var(--ink);border-radius:50%;font-size:18px}
+.help{font-size:12px;color:var(--muted);margin-top:12px}
+.help a{color:var(--gold-2);text-decoration:underline}
+@media(max-width:620px){.m-in{grid-template-columns:1fr;padding:48px 16px 18px}.m-art svg{max-height:230px}}
+</style>
+<div class="scrim" id="scrim"></div>
+
+<div class="modal" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <button class="x" type="button" id="pmClose" aria-label="Close">×</button>
+  <div class="m-in">
+    <div class="m-art" id="pmArt"></div>
+    <div>
+      <div class="cat" id="pmCat" style="font-size:12px;color:var(--gold-2)"></div>
+      <h3 id="pmTitle"></h3>
+      <div class="price" id="pmPrice"></div>
+      <div class="lab" data-i18n="size"></div>
+      <div class="sizes" id="pmSizes"></div>
+      <div class="lab" data-i18n="qty"></div>
+      <div class="qty"><button type="button" id="qMinus" aria-label="-">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="+">+</button></div>
+      <div class="err" id="pmErr" role="alert"></div>
+      <button class="gold" type="button" id="pmAdd" style="width:100%;margin-top:6px;cursor:pointer" data-i18n="add"></button>
+      <p class="help"><span data-i18n="sizeHelp"></span> <a id="waSize" href="#" target="_blank" rel="noopener" data-i18n="askWa"></a></p>
+    </div>
+  </div>
+</div>
+
+<style>
+.drawer{position:fixed;z-index:50;inset-block:0;inset-inline-start:0;width:min(440px,100%);background:var(--panel);border-inline-end:1px solid var(--gold);display:none;flex-direction:column}
+.drawer.on{display:flex}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.d-head h3{font-family:var(--display);font-size:20px}
+.d-body{flex:1;overflow:auto;padding:14px 16px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .th{background:var(--card);border:1px solid var(--line);padding:3px}
+.line .th svg{width:100%;height:auto;display:block}
+.line b{font-size:14px;display:block}
+.line small{color:var(--muted);font-size:12px}
+.line .qty button{width:30px;height:30px}
+.rm{background:none;border:0;color:var(--bad);font-size:12px;text-decoration:underline;margin-top:4px}
+.d-foot{border-top:1px solid var(--line);padding:14px 16px;display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-weight:700}
+.tot small{color:var(--muted);font-weight:400;display:block}
+.form{display:grid;gap:10px}
+.form label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.form input,.form select,.form textarea{background:var(--ink);border:1px solid var(--line);padding:10px;border-radius:2px;width:100%}
+.form textarea{min-height:60px;resize:vertical}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.back{background:none;border:0;color:var(--gold-2);text-decoration:underline;font-size:13px;justify-self:start}
+.cod{background:#1f2a22;border:1px solid #2f4a37;color:#bfe3c9;padding:8px 10px;font-size:13px}
+</style>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="d-head"><h3 id="dTitle" data-i18n="cart"></h3><button class="x" style="position:static" type="button" id="dClose" aria-label="Close">×</button></div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot"></div>
+</aside>
+
 <script>
-let isFrench = false;
+/* ====== SETTINGS: edit here ====== */
+const WA = "213794190158";                 // WhatsApp number, international format without +
+const SIZES = ["XS","S","M","L","XL","XXL","XXXL"];
+/* price: number in DZD, or null while the price is not set. Add img: "data:..." later to use a real photo. */
+const PRODUCTS = [
+  {id:"s1", cat:"suits",  ar:"بدلة أخضر ميرمية",              fr:"Costume vert sauge",           c:"#9db7a0", shirt:"stripe", price:12000},
+  {id:"s2", cat:"suits",  ar:"بدلة كحلية مزدوجة الصدر",       fr:"Costume marine croisé",        c:"#1f2c52", shirt:"#f3f3f3", tie:"#8a1c35", db:1, price:12000},
+  {id:"s3", cat:"suits",  ar:"بدلة أخضر زيتي مزدوجة الصدر",   fr:"Costume vert olive croisé",    c:"#4a5a3a", shirt:"#f3f3f3", db:1, price:12000},
+  {id:"s4", cat:"suits",  ar:"بدلة أزرق سماوي",               fr:"Costume bleu ciel",            c:"#3f8fcf", shirt:"#f6dde3", db:1, price:12000},
+  {id:"s5", cat:"suits",  ar:"بدلة قرميدية",                   fr:"Costume terracotta",           c:"#b5472f", shirt:"#f7f1e3", price:12000},
+  {id:"s6", cat:"suits",  ar:"بدلة رمادية مع ربطة عنق",       fr:"Costume gris et cravate",      c:"#7b7f85", shirt:"#fafafa", tie:"#7a1830", price:12000},
+  {id:"s7", cat:"suits",  ar:"سترة كحلية مع بنطلون أبيض",     fr:"Blazer marine et pantalon blanc", c:"#1f3566", pants:"#f1eee6", shirt:"stripe", price:12000},
+  {id:"s8", cat:"suits",  ar:"بدلة عنابية ثلاث قطع",          fr:"Costume bordeaux trois pièces", c:"#5a1f2e", shirt:"#f3f3f3", vest:1, price:12000},
+  {id:"w1", cat:"wedding",ar:"توكسيدو أسود بفيونكة",          fr:"Smoking noir et nœud papillon", c:"#161616", shirt:"#fafafa", bow:"#111", price:null},
+  {id:"w2", cat:"wedding",ar:"بدلة عاجية مزدوجة الصدر",       fr:"Costume ivoire croisé",        c:"#efe6cf", shirt:"#fafafa", db:1, price:null},
+  {id:"w3", cat:"wedding",ar:"توكسيدو كحلي ثلاث قطع",         fr:"Smoking marine trois pièces",  c:"#16203d", shirt:"#fafafa", bow:"#111", vest:1, price:null},
+  {id:"w4", cat:"wedding",ar:"جاكيت سهرة أبيض كريمي",         fr:"Veste de soirée crème",        c:"#f4eedc", pants:"#161616", shirt:"#fafafa", bow:"#111", price:null},
+  {id:"k1", cat:"kids",   ar:"بدلة أطفال أخضر زيتي",          fr:"Costume enfant vert olive",    c:"#4a5a3a", shirt:"#f3f3f3", db:1, kid:1, price:null},
+  {id:"k2", cat:"kids",   ar:"بدلة أطفال بيج",                fr:"Costume enfant beige",         c:"#d9c9a3", shirt:"#fafafa", kid:1, price:null},
+  {id:"h1", cat:"shirts", ar:"قميص مخطط أبيض وكحلي",          fr:"Chemise rayée blanc et marine", c:"stripe", kind:"shirt", price:null},
+  {id:"h2", cat:"shirts", ar:"قميص أسود كلاسيكي",             fr:"Chemise noire classique",      c:"#1a1a1a", kind:"shirt", price:null},
+  {id:"h3", cat:"shirts", ar:"قميص أبيض",                      fr:"Chemise blanche",              c:"#f5f5f2", kind:"shirt", price:null},
+  {id:"a1", cat:"acc",    ar:"ربطة عنق عنابية",                fr:"Cravate bordeaux",             c:"#7a1830", kind:"tie", price:null},
+  {id:"a2", cat:"acc",    ar:"فيونكة سوداء",                   fr:"Nœud papillon noir",           c:"#111111", kind:"bow", price:null},
+  {id:"a3", cat:"acc",    ar:"منديل جيب",                      fr:"Pochette",                     c:"#f2ede0", kind:"pocket", price:null},
+  {id:"o1", cat:"shoes",  ar:"حذاء جلد أسود لوفر",             fr:"Mocassin cuir noir",           c:"#111111", kind:"shoe", price:null},
+  {id:"o2", cat:"shoes",  ar:"حذاء سويد كحلي",                 fr:"Mocassin daim marine",         c:"#1f2c52", kind:"shoe", price:null}
+];
+const CATS = ["all","suits","wedding","kids","shirts","acc","shoes"];
 
-function toggleLanguage() {
-  isFrench = !isFrench;
-  document.documentElement.lang = isFrench ? "fr" : "ar";
-  document.documentElement.dir = isFrench ? "ltr" : "rtl";
+const WILAYAS = [
+["أدرار","Adrar"],["الشلف","Chlef"],["الأغواط","Laghouat"],["أم البواقي","Oum El Bouaghi"],["باتنة","Batna"],["بجاية","Béjaïa"],["بسكرة","Biskra"],["بشار","Béchar"],["البليدة","Blida"],["البويرة","Bouira"],
+["تمنراست","Tamanrasset"],["تبسة","Tébessa"],["تلمسان","Tlemcen"],["تيارت","Tiaret"],["تيزي وزو","Tizi Ouzou"],["الجزائر","Alger"],["الجلفة","Djelfa"],["جيجل","Jijel"],["سطيف","Sétif"],["سعيدة","Saïda"],
+["سكيكدة","Skikda"],["سيدي بلعباس","Sidi Bel Abbès"],["عنابة","Annaba"],["قالمة","Guelma"],["قسنطينة","Constantine"],["المدية","Médéa"],["مستغانم","Mostaganem"],["المسيلة","M'Sila"],["معسكر","Mascara"],["ورقلة","Ouargla"],
+["وهران","Oran"],["البيض","El Bayadh"],["إليزي","Illizi"],["برج بوعريريج","Bordj Bou Arréridj"],["بومرداس","Boumerdès"],["الطارف","El Tarf"],["تندوف","Tindouf"],["تيسمسيلت","Tissemsilt"],["الوادي","El Oued"],["خنشلة","Khenchela"],
+["سوق أهراس","Souk Ahras"],["تيبازة","Tipaza"],["ميلة","Mila"],["عين الدفلى","Aïn Defla"],["النعامة","Naâma"],["عين تموشنت","Aïn Témouchent"],["غرداية","Ghardaïa"],["غليزان","Relizane"],["تيميمون","Timimoun"],["برج باجي مختار","Bordj Badji Mokhtar"],
+["أولاد جلال","Ouled Djellal"],["بني عباس","Béni Abbès"],["عين صالح","In Salah"],["عين قزام","In Guezzam"],["تقرت","Touggourt"],["جانت","Djanet"],["المغير","El M'Ghair"],["المنيعة","El Meniaa"]
+];
 
-  document.querySelector(".hero h1").innerHTML = isFrench
-    ? "L'élégance n'est pas un choix...<br>c'est un art de vivre"
-    : "الأناقة ليست اختياراً...<br>بل أسلوب حياة";
+const T = {
+ar:{
+ top:"أناقة جزائرية • صناعة إيطالية • الدفع عند الاستلام", logoSub:"ALGERIAN · MADE IN ITALY", cart:"السلة",
+ navShop:"المتجر", navAbout:"من نحن", navDelivery:"التوصيل والطلب", navContact:"اتصل بنا",
+ heroEyebrow:"MED MODA · عنابة", heroTitle:"أناقة الرجل تبدأ من البدلة المناسبة",
+ heroText:"ملابس رجالية كلاسيكية وكلاسيك سبورت، علامة جزائرية بصناعة إيطالية. اختر مقاسك من XS إلى XXXL وأرسل طلبك عبر واتساب.", heroBtn:"تسوق الآن",
+ shopEyebrow:"COLLECTION", shopTitle:"مجموعتنا", shopSub:"بدلات، توكسيدو، أطفال، قمصان، أحذية وإكسسوارات",
+ illusNote:"الرسومات توضيحية للألوان والتصاميم. صور المنتجات الحقيقية ستضاف قريباً.",
+ cat_all:"الكل", cat_suits:"بدلات رسمية", cat_wedding:"توكسيدو وعرس", cat_kids:"أطفال", cat_shirts:"قمصان", cat_acc:"إكسسوارات", cat_shoes:"أحذية",
+ priceAsk:"السعر يُؤكَّد عبر واتساب", choose:"اختر المقاس", size:"المقاس", qty:"الكمية", add:"أضف إلى السلة",
+ sizeHelp:"لست متأكداً من مقاسك؟", askWa:"اسألنا على واتساب", needSize:"اختر المقاس أولاً.",
+ aboutEyebrow:"THE MED MODA STORY", aboutTitle:"أناقة جزائرية بروح إيطالية",
+ aboutText:"Med Moda علامة جزائرية للأزياء الرجالية الكلاسيكية وكلاسيك سبورت، ومنتجاتها مصنوعة في إيطاليا. محلنا في وسط مدينة عنابة، ونوصّل طلباتك إلى كل ولايات الوطن.",
+ f1t:"صنع في إيطاليا", f1d:"قصّات وأقمشة بذوق إيطالي", f2t:"لكل مناسبة", f2d:"عمل، سهرة، عرس أو إطلالة يومية", f3t:"مقاسات من XS إلى XXXL", f3d:"نساعدك في اختيار المقاس المناسب",
+ delEyebrow:"HOW IT WORKS", delTitle:"كيف تطلب؟", delSub:"أربع خطوات والدفع عند الاستلام",
+ s1t:"اختر منتجك", s1d:"حدد المقاس والكمية وأضفه إلى السلة", s2t:"املأ بياناتك", s2d:"الاسم والهاتف والولاية والعنوان", s3t:"أرسل الطلب عبر واتساب", s3d:"يصلنا طلبك جاهزاً ونؤكد معك السعر والتوصيل", s4t:"استلم وادفع", s4d:"تدفع عند الاستلام. سعر التوصيل يُحدد حسب ولايتك",
+ footText:"علامة جزائرية للأزياء الرجالية الكلاسيكية، صناعة إيطاليا.", addr:"3 شارع 17 أكتوبر، وسط مدينة عنابة 23000، الجزائر", waLabel:"واتساب:", fbLine:"فيسبوك: Med moda", waBtn:"راسلنا على واتساب",
+ empty:"سلتك فارغة.", continue:"تابع التسوق", total:"المجموع", totalNote:"السعر النهائي وسعر التوصيل نؤكدهما معك عبر واتساب.", checkout:"إتمام الطلب", remove:"حذف",
+ back:"رجوع إلى السلة", fName:"الاسم الكامل", fPhone:"رقم الهاتف", fWilaya:"الولاية", fPick:"اختر الولاية", fCommune:"البلدية", fAddr:"العنوان", fType:"نوع التوصيل", tHome:"إلى المنزل", tDesk:"إلى المكتب (Stop desk)", fNote:"ملاحظة (اختياري)",
+ cod:"الدفع عند الاستلام", send:"أرسل الطلب عبر واتساب", e_name:"اكتب اسمك الكامل.", e_phone:"اكتب رقم هاتف جزائري صحيح (مثال 0555123456).", e_wilaya:"اختر الولاية.", e_addr:"اكتب العنوان.",
+ msgHead:"طلب جديد من متجر Med Moda", mName:"الاسم", mPhone:"الهاتف", mWilaya:"الولاية", mCommune:"البلدية", mAddr:"العنوان", mType:"التوصيل", mItems:"الطلبية", mTotal:"المجموع", mNote:"ملاحظة", mPay:"الدفع: عند الاستلام",
+ waSizeMsg:"السلام عليكم، أريد مساعدة في اختيار المقاس لـ: ", pcs:"قطعة", da:"دج"
+},
+fr:{
+ top:"Élégance algérienne • Fabriqué en Italie • Paiement à la livraison", logoSub:"ALGÉRIEN · MADE IN ITALY", cart:"Panier",
+ navShop:"Boutique", navAbout:"À propos", navDelivery:"Livraison et commande", navContact:"Contact",
+ heroEyebrow:"MED MODA · ANNABA", heroTitle:"L'élégance de l'homme commence par le bon costume",
+ heroText:"Prêt-à-porter masculin classique et classique sport, marque algérienne fabriquée en Italie. Choisissez votre taille de XS à XXXL et envoyez votre commande par WhatsApp.", heroBtn:"Acheter maintenant",
+ shopEyebrow:"COLLECTION", shopTitle:"Notre collection", shopSub:"Costumes, smokings, enfants, chemises, chaussures et accessoires",
+ illusNote:"Les dessins illustrent les couleurs et les modèles. Les vraies photos arrivent bientôt.",
+ cat_all:"Tout", cat_suits:"Costumes", cat_wedding:"Smokings et mariage", cat_kids:"Enfants", cat_shirts:"Chemises", cat_acc:"Accessoires", cat_shoes:"Chaussures",
+ priceAsk:"Prix confirmé par WhatsApp", choose:"Choisir la taille", size:"Taille", qty:"Quantité", add:"Ajouter au panier",
+ sizeHelp:"Pas sûr de votre taille ?", askWa:"Demandez-nous sur WhatsApp", needSize:"Choisissez d'abord la taille.",
+ aboutEyebrow:"L'HISTOIRE MED MODA", aboutTitle:"Élégance algérienne, esprit italien",
+ aboutText:"Med Moda est une marque algérienne de mode masculine classique et classique sport, fabriquée en Italie. Notre magasin est au centre-ville d'Annaba et nous livrons dans toutes les wilayas.",
+ f1t:"Fabriqué en Italie", f1d:"Coupes et tissus au goût italien", f2t:"Pour chaque occasion", f2d:"Travail, soirée, mariage ou tenue du quotidien", f3t:"Tailles XS à XXXL", f3d:"Nous vous aidons à choisir la bonne taille",
+ delEyebrow:"COMMENT ÇA MARCHE", delTitle:"Comment commander ?", delSub:"Quatre étapes, paiement à la livraison",
+ s1t:"Choisissez", s1d:"Taille et quantité, puis ajoutez au panier", s2t:"Vos informations", s2d:"Nom, téléphone, wilaya et adresse", s3t:"Envoyez par WhatsApp", s3d:"Votre commande nous arrive prête, nous confirmons prix et livraison", s4t:"Recevez et payez", s4d:"Paiement à la livraison. Frais selon votre wilaya",
+ footText:"Marque algérienne de mode masculine classique, fabriquée en Italie.", addr:"3 rue du 17 Octobre, centre-ville d'Annaba 23000, Algérie", waLabel:"WhatsApp :", fbLine:"Facebook : Med moda", waBtn:"Écrivez-nous sur WhatsApp",
+ empty:"Votre panier est vide.", continue:"Continuer vos achats", total:"Total", totalNote:"Le prix final et les frais de livraison sont confirmés par WhatsApp.", checkout:"Passer la commande", remove:"Retirer",
+ back:"Retour au panier", fName:"Nom complet", fPhone:"Téléphone", fWilaya:"Wilaya", fPick:"Choisir la wilaya", fCommune:"Commune", fAddr:"Adresse", fType:"Type de livraison", tHome:"À domicile", tDesk:"Au bureau (Stop desk)", fNote:"Remarque (facultatif)",
+ cod:"Paiement à la livraison", send:"Envoyer la commande par WhatsApp", e_name:"Saisissez votre nom complet.", e_phone:"Saisissez un numéro algérien valide (ex. 0555123456).", e_wilaya:"Choisissez la wilaya.", e_addr:"Saisissez l'adresse.",
+ msgHead:"Nouvelle commande Med Moda", mName:"Nom", mPhone:"Téléphone", mWilaya:"Wilaya", mCommune:"Commune", mAddr:"Adresse", mType:"Livraison", mItems:"Commande", mTotal:"Total", mNote:"Remarque", mPay:"Paiement : à la livraison",
+ waSizeMsg:"Bonjour, j'ai besoin d'aide pour choisir la taille de : ", pcs:"pièce(s)", da:"DA"
+}};
 
-  document.querySelector(".hero p").textContent = isFrench
-    ? "Découvrez l'univers du prêt-à-porter masculin élégant. Des créations classiques et modernes."
-    : "اكتشف عالم الأزياء الرجالية الراقية. تصاميم كلاسيكية وعصرية تجمع بين الأناقة والجودة والذوق الإيطالي.";
+let lang = "ar", cat = "all", cart = [], cur = null, curSize = null, curQty = 1, step = "cart";
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k] || k;
+const pname = p => lang === "ar" ? p.ar : p.fr;
+const money = n => n.toLocaleString(lang === "ar" ? "ar-DZ" : "fr-DZ") + " " + t("da");
 
-  document.querySelector(".hero .gold-btn").textContent = isFrench
-    ? "Découvrir nos collections"
-    : "اكتشف مجموعتنا";
-
-  document.querySelectorAll("nav a").forEach((link, i) => {
-    link.textContent = isFrench
-      ? ["Accueil", "Collections", "Produits", "À propos", "Contact"][i]
-      : ["الرئيسية", "الأقسام", "منتجاتنا", "من نحن", "اتصل بنا"][i];
-  });
-
-  document.querySelectorAll(".section-heading h2")[0].textContent =
-    isFrench ? "Découvrez nos collections" : "اكتشف مجموعاتنا";
-
-  document.querySelectorAll(".section-heading h2")[1].textContent =
-    isFrench ? "Notre sélection" : "مختارات من مجموعتنا";
-
-  document.querySelectorAll(".section-heading p")[0].textContent =
-    isFrench ? "L'élégance pour chaque occasion" : "أناقة لكل مناسبة ولكل أسلوب";
-
-  document.querySelectorAll(".section-heading p")[1].textContent =
-    isFrench ? "Présentation de notre univers" : "تصاميم تجريبية للتعريف بأسلوب العلامة";
-
-  document.querySelector(".story-text h2").innerHTML = isFrench
-    ? "Élégance algérienne<br>Esprit italien"
-    : "أناقة جزائرية<br>بروح إيطالية";
-
-  document.querySelector(".story-text p").textContent = isFrench
-    ? "MED MODA est une marque algérienne spécialisée dans le prêt-à-porter masculin classique et casual chic."
-    : "MED MODA علامة جزائرية متخصصة في الأزياء الرجالية الكلاسيكية والكلاسيك سبورت. نحتفي بالأناقة والتفاصيل الراقية.";
-
-  document.querySelector(".story-text .eyebrow").textContent =
-    isFrench ? "L'HISTOIRE MED MODA" : "THE MED MODA STORY";
-
-  document.querySelectorAll(".feature strong").forEach((el, i) => {
-    el.textContent = isFrench
-      ? ["Design raffiné", "Esprit italien", "Le sens du détail"][i]
-      : ["تصاميم راقية", "لمسة إيطالية", "اهتمام بالتفاصيل"][i];
-  });
-
-  document.querySelectorAll(".feature p").forEach((el, i) => {
-    el.textContent = isFrench
-      ? ["L'élégance pour toutes les occasions", "Style et qualité", "Des choix pour l'homme moderne"][i]
-      : ["أناقة تناسب مختلف المناسبات", "هوية تجمع بين الذوق والجودة", "اختيارات أنيقة للرجل العصري"][i];
-  });
-
-  document.querySelector("footer > p").textContent =
-    isFrench ? "L'élégance commence par les détails" : "الأناقة تبدأ من التفاصيل";
+/* ---- illustrations (inline SVG, no external images) ---- */
+function shade(hex, a){ // darken (a<0) or lighten (a>0)
+  const n = parseInt(hex.slice(1),16); let r=n>>16, g=(n>>8)&255, b=n&255;
+  const f = v => Math.max(0, Math.min(255, Math.round(a<0 ? v*(1+a) : v+(255-v)*a)));
+  return "#" + [f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("");
 }
+function suitSVG(p){
+  const c=p.c, pants=p.pants||shade(c,-.08), kid=p.kid?.86:1, sh=p.shirt==="stripe"?"url(#st"+p.id+")":(p.shirt||"#f3f3f3");
+  const lap=shade(c,-.22), edge=shade(c,.16);
+  let s=`<svg viewBox="0 0 200 270" role="img" aria-label="${pname(p)}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="st${p.id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2f4f8"/><rect width="2" height="6" fill="#2a3a66"/></pattern></defs>
+  <g transform="translate(${100-100*kid} ${p.kid?34:0}) scale(${kid})">
+  <path d="M100 52V40a7 7 0 1 1 7 7" fill="none" stroke="#9a8b6a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M62 150h34v108H66zM104 150h34l-4 108h-30z" fill="${pants}" stroke="${shade(pants,-.3)}" stroke-width="1"/>
+  <path d="M60 58L38 72 30 172l20 4 8-60z" fill="${c}" stroke="${edge}" stroke-width="1"/>
+  <path d="M140 58l22 14 8 100-20 4-8-60z" fill="${c}" stroke="${edge}" stroke-width="1"/>
+  <path d="M60 58h80l12 120H48z" fill="${c}" stroke="${edge}" stroke-width="1"/>`;
+  if(p.vest) s+=`<path d="M84 60h32l8 80H76z" fill="${shade(c,-.12)}" stroke="${edge}" stroke-width=".8"/>`;
+  s+=`<path d="M86 58h28l-14 70z" fill="${sh}"/>`;
+  if(p.tie) s+=`<path d="M97 64h6l4 44-7 12-7-12z" fill="${p.tie}"/>`;
+  if(p.bow) s+=`<path d="M100 70l-11-6v12zM100 70l11-6v12z" fill="${p.bow}" stroke="#555" stroke-width=".6"/>`;
+  s+=`<path d="M86 58l14 72-26-34zM114 58l-14 72 26-34z" fill="${lap}" stroke="${edge}" stroke-width=".8"/>`;
+  s+=`<circle cx="100" cy="${p.db?134:142}" r="2.6" fill="${shade(c,.35)}"/>`;
+  if(p.db) s+=`<circle cx="87" cy="134" r="2.6" fill="${shade(c,.35)}"/><circle cx="113" cy="134" r="2.6" fill="${shade(c,.35)}"/><circle cx="87" cy="158" r="2.6" fill="${shade(c,.35)}"/><circle cx="113" cy="158" r="2.6" fill="${shade(c,.35)}"/>`;
+  s+=`<path d="M122 92h14" stroke="${p.shirt&&p.shirt!=="stripe"?p.shirt:"#eee"}" stroke-width="3" stroke-linecap="round" opacity=".9"/></g></svg>`;
+  return s;
+}
+function itemSVG(p){
+  const c=p.c, d=`<defs><pattern id="st${p.id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2f4f8"/><rect width="2" height="6" fill="#2a3a66"/></pattern></defs>`;
+  const open=`<svg viewBox="0 0 200 270" role="img" aria-label="${pname(p)}" xmlns="http://www.w3.org/2000/svg">${d}`;
+  if(p.kind==="shirt"){
+    const f=c==="stripe"?"url(#st"+p.id+")":c, ec=c==="stripe"?"#9aa3b8":shade(c,-.35);
+    return open+`<path d="M70 50L36 78 24 170l26 8 6-60v132h88V118l6 60 26-8-12-92-34-28z" fill="${f}" stroke="${ec}" stroke-width="1.2"/><path d="M70 50l30 34 30-34-12-8-18 14-18-14z" fill="${f}" stroke="${ec}" stroke-width="1.2"/><path d="M100 84v160" stroke="${ec}" stroke-width="1"/>${[100,130,160,190,220].map(y=>`<circle cx="100" cy="${y}" r="2.3" fill="${ec}"/>`).join("")}</svg>`;
+  }
+  if(p.kind==="tie") return open+`<path d="M90 30h20l6 26-10 18 14 140-20 30-20-30 14-140-10-18z" fill="${c}" stroke="${shade(c,.2)}" stroke-width="1"/><path d="M96 90l-4 120M104 90l4 120" stroke="${shade(c,-.25)}" stroke-width="1.2"/></svg>`;
+  if(p.kind==="bow") return open+`<path d="M100 135L40 100v70zM100 135l60-35v70z" fill="${c}" stroke="#666" stroke-width="1.5"/><rect x="90" y="120" width="20" height="30" rx="4" fill="${shade(c,.15)}" stroke="#666"/></svg>`;
+  if(p.kind==="pocket") return open+`<path d="M40 70h120v120H40z" fill="${c}" stroke="#cfc6ae" stroke-width="1.5" transform="rotate(-6 100 130)"/><path d="M60 90h80v80H60z" fill="none" stroke="${shade(c,-.15)}" stroke-width="1" transform="rotate(-6 100 130)"/></svg>`;
+  if(p.kind==="shoe") return open+`<path d="M22 170c0-30 20-40 46-44l36-8c10-2 14 6 24 12l50 10c10 4 12 20 12 36v12H22z" fill="${c}" stroke="${shade(c,.3)}" stroke-width="1.5"/><path d="M22 194h166v12c0 6-4 10-10 10H34c-8 0-12-6-12-10z" fill="${shade(c,-.3)}"/><path d="M110 128l-6 14" stroke="${shade(c,.35)}" stroke-width="2"/></svg>`;
+  return suitSVG(p);
+}
+const art = p => p.kind ? itemSVG(p) : suitSVG(p);
+
+/* ---- render ---- */
+function applyText(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=t(e.dataset.i18n)});
+  $("langBtn").textContent = lang==="ar"?"FR":"AR";
+  renderChips(); renderGrid(); renderCart(); fillWilayas();
+  if(cur){ $("pmTitle").textContent=pname(cur); $("pmCat").textContent=t("cat_"+cur.cat); $("pmPrice").textContent=cur.price?money(cur.price):t("priceAsk"); }
+}
+function renderChips(){
+  $("chips").innerHTML = CATS.map(k=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===cat}">${t("cat_"+k)}</button>`).join("");
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p=>cat==="all"||p.cat===cat);
+  $("grid").innerHTML = list.map(p=>`<article class="card"><div class="art" data-open="${p.id}">${art(p)}</div><div class="info"><span class="cat">${t("cat_"+p.cat)}</span><h3>${pname(p)}</h3><div class="price ${p.price?"set":""}">${p.price?money(p.price):t("priceAsk")}</div><button class="pill" type="button" data-open="${p.id}">${t("choose")}</button></div></article>`).join("");
+}
+function heroArt(){ $("heroArt").innerHTML = ["s2","w1","s1"].map(id=>`<div>${art(PRODUCTS.find(p=>p.id===id))}</div>`).join(""); }
+
+/* ---- product modal ---- */
+function openProduct(id){
+  cur = PRODUCTS.find(p=>p.id===id); curSize=null; curQty=1;
+  $("pmArt").innerHTML = art(cur); $("qVal").textContent=1; $("pmErr").textContent="";
+  $("pmSizes").innerHTML = SIZES.map(s=>`<button class="sz" type="button" data-sz="${s}" aria-pressed="false">${s}</button>`).join("");
+  $("waSize").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(t("waSizeMsg")+pname(cur));
+  $("pmTitle").textContent=pname(cur); $("pmCat").textContent=t("cat_"+cur.cat); $("pmPrice").textContent=cur.price?money(cur.price):t("priceAsk");
+  $("scrim").classList.add("on"); $("pm").classList.add("on");
+}
+function closeAll(){ $("pm").classList.remove("on"); $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); cur=null; }
+
+/* ---- cart ---- */
+function save(){ try{localStorage.setItem("mm_cart",JSON.stringify(cart))}catch(e){} }
+function load(){ try{const v=JSON.parse(localStorage.getItem("mm_cart")||"[]"); if(Array.isArray(v)) cart=v.filter(i=>PRODUCTS.some(p=>p.id===i.id)&&SIZES.includes(i.size)&&i.q>0)}catch(e){} }
+function add(){
+  if(!curSize){ $("pmErr").textContent=t("needSize"); return; }
+  const f=cart.find(i=>i.id===cur.id&&i.size===curSize);
+  if(f) f.q+=curQty; else cart.push({id:cur.id,size:curSize,q:curQty});
+  save(); closeAll(); step="cart"; renderCart(); openCart();
+}
+function openCart(){ renderCart(); $("scrim").classList.add("on"); $("drawer").classList.add("on"); }
+function count(){ return cart.reduce((a,i)=>a+i.q,0); }
+function totals(){
+  let sum=0, all=cart.length>0;
+  cart.forEach(i=>{const p=PRODUCTS.find(x=>x.id===i.id); if(p.price) sum+=p.price*i.q; else all=false;});
+  return {sum, known:all};
+}
+function renderCart(){
+  $("cartCount").textContent=count();
+  const body=$("dBody"), foot=$("dFoot");
+  if(!cart.length){ body.innerHTML=`<p class="empty">${t("empty")}</p>`; foot.innerHTML=`<button class="gold" type="button" id="goShop" style="cursor:pointer">${t("continue")}</button>`; return; }
+  if(step==="cart"){
+    body.innerHTML = cart.map((i,ix)=>{const p=PRODUCTS.find(x=>x.id===i.id); return `<div class="line"><div class="th">${art(p)}</div><div><b>${pname(p)}</b><small>${t("size")}: ${i.size}${p.price?" · "+money(p.price):""}</small><br><button class="rm" type="button" data-rm="${ix}">${t("remove")}</button></div><div class="qty"><button type="button" data-q="${ix}" data-d="-1" aria-label="-">−</button><span>${i.q}</span><button type="button" data-q="${ix}" data-d="1" aria-label="+">+</button></div></div>`}).join("");
+    const tt=totals();
+    foot.innerHTML = `<div class="tot"><span>${t("total")}<small>${t("totalNote")}</small></span><span>${tt.known?money(tt.sum):"—"}</span></div><div class="cod">${t("cod")}</div><button class="gold" type="button" id="toCheckout" style="cursor:pointer">${t("checkout")}</button>`;
+  } else {
+    body.innerHTML = `<div class="form">
+      <button class="back" type="button" id="toCart">← ${t("back")}</button>
+      <label>${t("fName")}<input id="f-name" autocomplete="name"></label>
+      <label>${t("fPhone")}<input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="05 / 06 / 07 ..." dir="ltr"></label>
+      <div class="row"><label>${t("fWilaya")}<select id="f-wilaya"></select></label><label>${t("fCommune")}<input id="f-commune"></label></div>
+      <label>${t("fAddr")}<input id="f-address" autocomplete="street-address"></label>
+      <label>${t("fType")}<select id="f-type"><option value="home">${t("tHome")}</option><option value="desk">${t("tDesk")}</option></select></label>
+      <label>${t("fNote")}<textarea id="f-note"></textarea></label>
+      <div class="err" id="ckErr" role="alert"></div></div>`;
+    fillWilayas();
+    foot.innerHTML = `<div class="cod">${t("cod")}</div><a class="gold" id="sendWa" href="#" target="_blank" rel="noopener" style="text-align:center">${t("send")}</a>`;
+  }
+}
+function fillWilayas(){
+  const s=$("f-wilaya"); if(!s) return; const v=s.value;
+  s.innerHTML = `<option value="">${t("fPick")}</option>` + WILAYAS.map((w,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")} - ${lang==="ar"?w[0]:w[1]}</option>`).join("");
+  s.value=v;
+}
+function buildMsg(){
+  const L=T.ar, v=id=>($(id)?$(id).value.trim():"");
+  const w=v("f-wilaya")!==""?WILAYAS[+v("f-wilaya")]:null;
+  const lines=[L.msgHead,"",`${L.mName}: ${v("f-name")}`,`${L.mPhone}: ${v("f-phone")}`,`${L.mWilaya}: ${w?String(+v("f-wilaya")+1).padStart(2,"0")+" - "+w[0]:""}`];
+  if(v("f-commune")) lines.push(`${L.mCommune}: ${v("f-commune")}`);
+  lines.push(`${L.mAddr}: ${v("f-address")}`,`${L.mType}: ${v("f-type")==="desk"?L.tDesk:L.tHome}`,"",L.mItems+":");
+  cart.forEach(i=>{const p=PRODUCTS.find(x=>x.id===i.id); lines.push(`- ${p.ar} | ${L.size}: ${i.size} | x${i.q}${p.price?" | "+(p.price*i.q)+" "+L.da:""}`)});
+  const tt=totals(); if(tt.known) lines.push("",`${L.mTotal}: ${tt.sum} ${L.da}`);
+  if(v("f-note")) lines.push("",`${L.mNote}: ${v("f-note")}`);
+  lines.push("",L.mPay);
+  return lines.join("\n");
+}
+function validate(){
+  const v=id=>$(id).value.trim(); let e="";
+  if(v("f-name").length<3) e=t("e_name");
+  else if(!/^0[567]\d{8}$/.test(v("f-phone").replace(/[\s.\-]/g,""))) e=t("e_phone");
+  else if(v("f-wilaya")==="") e=t("e_wilaya");
+  else if(v("f-address").length<3) e=t("e_addr");
+  $("ckErr").textContent=e; return !e;
+}
+
+/* ---- events ---- */
+document.addEventListener("click",ev=>{
+  const el=ev.target.closest("[data-c],[data-open],[data-sz],[data-rm],[data-q],#goShop,#toCheckout,#toCart,#sendWa"); if(!el) return;
+  if(el.dataset.c){ cat=el.dataset.c; renderChips(); renderGrid(); }
+  else if(el.dataset.open) openProduct(el.dataset.open);
+  else if(el.dataset.sz){ curSize=el.dataset.sz; $("pmErr").textContent=""; document.querySelectorAll(".sz").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sz===curSize)); }
+  else if(el.dataset.rm!==undefined){ cart.splice(+el.dataset.rm,1); save(); renderCart(); }
+  else if(el.dataset.q!==undefined){ const i=cart[+el.dataset.q]; i.q=Math.min(20,Math.max(1,i.q+(+el.dataset.d))); save(); renderCart(); }
+  else if(el.id==="goShop"){ closeAll(); location.hash="shop"; }
+  else if(el.id==="toCheckout"){ step="form"; renderCart(); }
+  else if(el.id==="toCart"){ step="cart"; renderCart(); }
+  else if(el.id==="sendWa"){
+    if(!validate()){ ev.preventDefault(); return; }
+    el.href="https://wa.me/"+WA+"?text="+encodeURIComponent(buildMsg());
+  }
+});
+$("pmAdd").onclick=add;
+$("qMinus").onclick=()=>{curQty=Math.max(1,curQty-1);$("qVal").textContent=curQty};
+$("qPlus").onclick=()=>{curQty=Math.min(20,curQty+1);$("qVal").textContent=curQty};
+$("pmClose").onclick=closeAll; $("dClose").onclick=closeAll; $("scrim").onclick=closeAll;
+$("cartBtn").onclick=()=>{step="cart";openCart()};
+$("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";applyText()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+
+load(); heroArt(); applyText();
 </script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
